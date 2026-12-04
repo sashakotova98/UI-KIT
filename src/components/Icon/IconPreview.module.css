@@ -1,0 +1,28 @@
+.title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.panel {
+  display: grid;
+  gap: 24px;
+  padding: 16px;
+  border: 1px dashed #9747ff;
+  border-radius: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.asset {
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}

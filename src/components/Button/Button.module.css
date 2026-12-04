@@ -1,0 +1,75 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+
+  font-family: Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -0.3px;
+}
+
+.playIcon {
+  flex: none;
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-left: 10px solid var(--button-icon-color, currentColor);
+}
+
+.primary {
+  color: #fff;
+  background-color: #00ae1c;
+}
+
+.primary:disabled {
+  color: #b9b9b9;
+  background-color: #187727;
+}
+
+.primary:where(:not(:disabled)):hover,
+.primary[data-preview-state="hover"] {
+  border-color: #83e88e;
+}
+
+.primary:where(:not(:disabled)):active,
+.primary[data-preview-state="pressed"] {
+  background-color: #0cd52b;
+  border-color: #5ce171;
+}
+
+.secondary {
+  color: var(--secondary-text, #323749);
+  background-color: var(--secondary-background, #fff);
+  border-color: var(--secondary-border, #dedfe5);
+  box-shadow: 0 1px 2px #0000000d;
+}
+
+.secondary:disabled {
+  color: var(--secondary-disabled-text, #737373);
+  background-color: var(--secondary-disabled-background, #c8c8c8);
+  border-color: var(--secondary-disabled-border, #8d8e91);
+  box-shadow: none;
+}
+
+.secondary:where(:not(:disabled)):hover {
+  border-color: var(--secondary-hover-border, #9da2af);
+}
+
+.secondary[data-preview-state="hover"] {
+  background-color: var(--secondary-hover-background, #eee);
+  border-color: var(--secondary-border, #dedfe5);
+}
+
+.secondary:where(:not(:disabled)):active,
+.secondary[data-preview-state="pressed"] {
+  background-color: var(--secondary-pressed-background, #e0e0e0);
+  border-color: var(--secondary-border, #dedfe5);
+  box-shadow: none;
+}

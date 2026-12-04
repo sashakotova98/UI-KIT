@@ -1,0 +1,54 @@
+.field {
+  display: grid;
+  gap: 4px;
+  color: var(--input-text, #323749);
+  font-family: Roboto, sans-serif;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--input-border, #858585);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  resize: vertical;
+}
+
+.textarea:focus {
+  outline: none;
+  border-bottom-color: currentColor;
+  box-shadow: 0 1px currentColor;
+}
+
+.textarea[aria-invalid="true"] {
+  border-bottom-color: var(--input-error, #c43d22);
+  box-shadow: none;
+}
+
+.textarea::placeholder {
+  color: var(--input-placeholder, #555d70);
+  opacity: 1;
+}
+
+.field:has(.textarea:disabled) {
+  color: var(--input-disabled, #737373);
+}
+
+.preview {
+  width: min(100%, 470px);
+}
+
+.previewTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+}

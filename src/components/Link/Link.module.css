@@ -1,0 +1,24 @@
+.link {
+  color: #00ae1c;
+  font:
+    700 15px / 20px Roboto,
+    sans-serif;
+  text-decoration: none;
+}
+
+.link[aria-disabled="true"] {
+  color: #575d58;
+  text-decoration: none;
+  cursor: default;
+}
+
+.link:where(:any-link):hover,
+.link:where(:any-link)[data-preview-state="hover"] {
+  text-decoration: underline;
+}
+
+.link:where(:any-link):active,
+.link:where(:any-link)[data-preview-state="pressed"] {
+  color: #0cd52b;
+  text-decoration: underline;
+}

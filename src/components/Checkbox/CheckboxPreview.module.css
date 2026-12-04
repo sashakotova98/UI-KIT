@@ -1,0 +1,25 @@
+.previewTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.preview {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.previewPanel {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px;
+  border: 1px dashed #9747ff;
+  border-radius: 6px;
+}
+
+.previewStack {
+  flex-direction: column;
+  gap: 12px;
+}

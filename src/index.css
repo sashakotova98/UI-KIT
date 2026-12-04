@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.kit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 24px;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.app[data-theme='dark'] {
+  color-scheme: dark;
+  color: #f4f5f8;
+  background-color: #171a22;
+  --secondary-text: #f4f5f8;
+  --secondary-background: #252834;
+  --secondary-border: #53596b;
+  --secondary-hover-border: #a3a9bb;
+  --secondary-hover-background: #303544;
+  --secondary-pressed-background: #3c4254;
+  --secondary-disabled-text: #9a9ead;
+  --secondary-disabled-background: #262935;
+  --secondary-disabled-border: #414657;
+  --input-text: #f4f5f8;
+  --input-border: #7e8596;
+  --input-placeholder: #b0b6c4;
+  --input-disabled: #9a9ead;
+  --input-error: #ff967f;
+  --modal-background: #252834;
+  --modal-text: #f4f5f8;
+  --modal-divider: #53596b;
+}

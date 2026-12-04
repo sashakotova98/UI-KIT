@@ -1,0 +1,111 @@
+.field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: var(--input-text, #323749);
+  font-family: Roboto, sans-serif;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--input-border, #858585);
+}
+
+.control:focus-within,
+.control:has(.input:enabled[data-preview-state='active']) {
+  border-bottom-color: currentColor;
+  box-shadow: 0 1px currentColor;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--input-placeholder, #555d70);
+  opacity: 1;
+}
+
+.field:has(.input:disabled) {
+  color: var(--input-disabled, #737373);
+}
+
+.input:disabled {
+  opacity: 1;
+}
+
+.control:has(.input[aria-invalid='true']) {
+  border-bottom-color: var(--input-error, #c43d22);
+  box-shadow: none;
+}
+
+.error {
+  color: var(--input-error, #c43d22);
+  font-size: 12px;
+}
+
+.visibilityButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.visibilityButton:disabled {
+  cursor: default;
+}
+
+.visibilityButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.preview {
+  max-width: 100%;
+}
+
+.previewTitle {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) max-content;
+  align-items: start;
+  gap: 24px clamp(10px, 4vw, 36px);
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  padding: 16px;
+  border: 1px dashed #9747ff;
+  border-radius: 6px;
+}
+
+.stateName {
+  align-self: center;
+  font-size: 13px;
+}
