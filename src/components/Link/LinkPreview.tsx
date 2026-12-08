@@ -3,6 +3,12 @@ import styles from '../StatePreview.module.css'
 
 const LINK_STATES = ['default', 'disabled', 'hover', 'pressed'] as const
 
+function getPreviewClass(state: (typeof LINK_STATES)[number]) {
+  if (state === 'hover') return styles.linkHover
+  if (state === 'pressed') return styles.linkPressed
+  return undefined
+}
+
 export default function LinkPreview() {
   return (
     <section className={styles.section} aria-labelledby="link-preview-title">
@@ -15,7 +21,7 @@ export default function LinkPreview() {
               key={state}
               href="#link-preview"
               disabled={state === 'disabled'}
-              data-preview-state={state}
+              className={getPreviewClass(state)}
             >
               Link
             </Link>

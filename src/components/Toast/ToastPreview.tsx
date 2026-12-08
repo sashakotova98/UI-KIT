@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Toast from './Toast'
-import styles from './Toast.module.css'
+import styles from './ToastPreview.module.css'
 
 export default function ToastPreview() {
   const [isVisible, setIsVisible] = useState(true)

@@ -1,15 +1,18 @@
 import Dropdown from './Dropdown'
 import styles from './DropdownPreview.module.css'
 
-const PERIODS = ['Day', 'Week'] as const
+const PERIODS = [
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+] as const
 
 const EXAMPLES = [
   { label: 'Default', open: false },
-  { label: 'Hovered', open: false, hoveredTrigger: true },
-  { label: 'Pressed', open: true, showSelection: false },
-  { label: 'Hovered item', open: true, hoveredValue: 'Week', showSelection: false },
+  { label: 'Hovered', open: false, previewState: 'hovered' },
+  { label: 'Pressed', open: true, previewState: 'pressed' },
+  { label: 'Hovered item', open: true, previewState: 'hovered-item' },
   { label: 'Selected item', open: true },
-]
+] as const
 
 export default function DropdownPreview() {
   return (
@@ -17,19 +20,17 @@ export default function DropdownPreview() {
       <h2 id="dropdown-preview-title" className={styles.title}>Dropdown</h2>
 
       <div className={styles.grid}>
-        {EXAMPLES.map(({ label, open, hoveredTrigger, hoveredValue, showSelection }) => (
+        {EXAMPLES.map(({ label, open, ...rest }) => (
           <div
             key={label}
-            data-hovered-trigger={hoveredTrigger}
-            data-show-selection={showSelection}
+            data-preview-state={'previewState' in rest ? rest.previewState : undefined}
           >
             <h3 className={styles.label}>{label}</h3>
             <Dropdown
               label="Period"
               options={PERIODS}
-              defaultValue="Week"
+              defaultValue="week"
               defaultOpen={open}
-              previewHoveredValue={hoveredValue}
             />
           </div>
         ))}

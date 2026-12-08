@@ -2,7 +2,7 @@
   display: grid;
   gap: 4px;
   color: var(--input-text, #323749);
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-family, 'Inter', system-ui, sans-serif);
 }
 
 .label {
@@ -42,13 +42,4 @@
 
 .field:has(.textarea:disabled) {
   color: var(--input-disabled, #737373);
-}
-
-.preview {
-  width: min(100%, 470px);
-}
-
-.previewTitle {
-  margin: 0 0 12px;
-  font-size: 18px;
 }

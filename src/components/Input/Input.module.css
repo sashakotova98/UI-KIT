@@ -3,7 +3,7 @@
   gap: 3px;
   min-width: 0;
   color: var(--input-text, #323749);
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-family, 'Inter', system-ui, sans-serif);
 }
 
 .label {
@@ -17,8 +17,7 @@
   border-bottom: 1px solid var(--input-border, #858585);
 }
 
-.control:focus-within,
-.control:has(.input:enabled[data-preview-state='active']) {
+.control:focus-within {
   border-bottom-color: currentColor;
   box-shadow: 0 1px currentColor;
 }
@@ -82,30 +81,4 @@
 .visibilityButton:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -2px;
-}
-
-.preview {
-  max-width: 100%;
-}
-
-.previewTitle {
-  margin: 0 0 12px;
-  font-size: 18px;
-}
-
-.previewGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) max-content;
-  align-items: start;
-  gap: 24px clamp(10px, 4vw, 36px);
-  box-sizing: border-box;
-  width: min(100%, 620px);
-  padding: 16px;
-  border: 1px dashed #9747ff;
-  border-radius: 6px;
-}
-
-.stateName {
-  align-self: center;
-  font-size: 13px;
 }

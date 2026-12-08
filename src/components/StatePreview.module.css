@@ -58,3 +58,32 @@
   font-size: 13px;
   text-transform: capitalize;
 }
+
+.buttonGrid .primaryHover {
+  border-color: #83e88e;
+}
+
+.buttonGrid .primaryPressed {
+  background-color: #0cd52b;
+  border-color: #5ce171;
+}
+
+.buttonGrid .secondaryHover {
+  background-color: var(--secondary-hover-background, #eee);
+  border-color: var(--secondary-border, #dedfe5);
+}
+
+.buttonGrid .secondaryPressed {
+  background-color: var(--secondary-pressed-background, #e0e0e0);
+  border-color: var(--secondary-border, #dedfe5);
+  box-shadow: none;
+}
+
+.linkGrid .linkHover {
+  text-decoration: underline;
+}
+
+.linkGrid .linkPressed {
+  color: #0cd52b;
+  text-decoration: underline;
+}

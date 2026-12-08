@@ -8,7 +8,7 @@
   border-radius: 8px;
   cursor: pointer;
 
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-family, 'Inter', system-ui, sans-serif);
   font-weight: 400;
   font-size: 15px;
   line-height: 20px;
@@ -33,13 +33,11 @@
   background-color: #187727;
 }
 
-.primary:where(:not(:disabled)):hover,
-.primary[data-preview-state="hover"] {
+.primary:where(:not(:disabled)):hover {
   border-color: #83e88e;
 }
 
-.primary:where(:not(:disabled)):active,
-.primary[data-preview-state="pressed"] {
+.primary:where(:not(:disabled)):active {
   background-color: #0cd52b;
   border-color: #5ce171;
 }
@@ -62,13 +60,7 @@
   border-color: var(--secondary-hover-border, #9da2af);
 }
 
-.secondary[data-preview-state="hover"] {
-  background-color: var(--secondary-hover-background, #eee);
-  border-color: var(--secondary-border, #dedfe5);
-}
-
-.secondary:where(:not(:disabled)):active,
-.secondary[data-preview-state="pressed"] {
+.secondary:where(:not(:disabled)):active {
   background-color: var(--secondary-pressed-background, #e0e0e0);
   border-color: var(--secondary-border, #dedfe5);
   box-shadow: none;

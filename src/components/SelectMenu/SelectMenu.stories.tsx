@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import SelectMenu from './SelectMenu'
 
-const times = ['12:00', '12:15', '12:30', '12:45', '13:00']
+const times = [
+  { value: '12:00', label: '12:00' },
+  { value: '12:15', label: '12:15' },
+  { value: '12:30', label: '12:30' },
+  { value: '12:45', label: '12:45' },
+  { value: '13:00', label: '13:00' },
+]
 
 const meta = {
   title: 'UI Kit/SelectMenu',
@@ -13,11 +19,11 @@ const meta = {
   args: { label: 'Час', options: times, defaultValue: '12:30' },
   argTypes: {
     label: { description: 'Підпис поля.' },
-    options: { description: 'Доступні значення для вибору.' },
+    options: { description: 'Список варіантів у форматі { value, label }.' },
     defaultValue: { description: 'Початкове вибране значення.' },
     defaultOpen: { description: 'Відкриває список під час першого показу.' },
+    placeholder: { description: 'Текст кнопки, коли нічого не вибрано.' },
     onValueChange: { description: 'Викликається після вибору значення.' },
-    previewHoveredValue: { description: 'Імітує наведення на рядок у прикладі.' },
   },
 } satisfies Meta<typeof SelectMenu>
 
@@ -26,4 +32,4 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const SelectedItem: Story = { args: { defaultOpen: true } }
-export const HoveredItem: Story = { args: { defaultOpen: true, previewHoveredValue: '12:45' } }
+export const WithoutDefaultValue: Story = { args: { defaultValue: undefined } }

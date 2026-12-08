@@ -1,4 +1,4 @@
-import Checkbox from './Checkbox'
+import { Checkbox } from '../../index'
 import styles from './CheckboxPreview.module.css'
 
 export default function CheckboxPreview() {

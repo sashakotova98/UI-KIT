@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import Input from './Input'
-import styles from './Input.module.css'
+import styles from './InputPreview.module.css'
 
 const INPUT_STATES = ['Default', 'Filled', 'Active', 'Disabled', 'Error'] as const
 
@@ -14,7 +14,7 @@ export default function InputPreview() {
           const isFilled = state !== 'Default'
           const disabled = state === 'Disabled'
           const error = state === 'Error' ? 'Error message' : undefined
-          const previewState = state === 'Active' ? 'active' : undefined
+          const activeClass = state === 'Active' ? styles.activeInput : undefined
 
           return (
             <Fragment key={state}>
@@ -24,7 +24,7 @@ export default function InputPreview() {
                 defaultValue={isFilled ? 'QuantumSphinx23' : undefined}
                 disabled={disabled}
                 error={error}
-                data-preview-state={previewState}
+                className={activeClass}
                 required
               />
               <Input
@@ -34,7 +34,7 @@ export default function InputPreview() {
                 defaultValue={isFilled ? 'DemoPass' : undefined}
                 disabled={disabled}
                 error={error}
-                data-preview-state={previewState}
+                className={activeClass}
                 required
               />
               <span className={styles.stateName}>{state}</span>

@@ -1,13 +1,18 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import styles from './SelectMenu.module.css'
 
+export type SelectMenuOption = {
+  value: string
+  label: string
+}
+
 export type SelectMenuProps = {
   appearance?: 'field' | 'dropdown'
   label: string
-  options: readonly string[]
+  options: readonly SelectMenuOption[]
   defaultValue?: string
   defaultOpen?: boolean
-  previewHoveredValue?: string
+  placeholder?: string
   onValueChange?: (value: string) => void
 }
 
@@ -17,7 +22,7 @@ export default function SelectMenu({
   options,
   defaultValue,
   defaultOpen = false,
-  previewHoveredValue,
+  placeholder = 'Select an option',
   onValueChange,
 }: SelectMenuProps) {
   const id = useId()
@@ -26,8 +31,10 @@ export default function SelectMenu({
   const [value, setValue] = useState(defaultValue)
   const [isOpen, setIsOpen] = useState(defaultOpen)
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
-  const selectedIndex = Math.max(options.indexOf(value ?? ''), 0)
-  const selectedValue = options[selectedIndex]
+  const selectedIndex =
+    value === undefined ? -1 : options.findIndex((option) => option.value === value)
+  const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : undefined
+  const fallbackIndex = selectedIndex >= 0 ? selectedIndex : 0
   const expanded = isOpen && options.length > 0
 
   useEffect(() => {
@@ -35,7 +42,7 @@ export default function SelectMenu({
 
     const list = listRef.current
     list?.focus({ preventScroll: true })
-    list?.children[activeIndex]?.scrollIntoView({ block: 'nearest' })
+    list?.children[activeIndex]?.scrollIntoView?.({ block: 'nearest' })
   }, [expanded, activeIndex])
 
   function closeMenu(restoreFocus = false) {
@@ -45,18 +52,18 @@ export default function SelectMenu({
   }
 
   function openMenu() {
-    setActiveIndex(selectedIndex)
+    setActiveIndex(fallbackIndex)
     setIsOpen(true)
   }
 
-  function select(option: string) {
-    setValue(option)
+  function select(option: SelectMenuOption) {
+    setValue(option.value)
     closeMenu(true)
-    onValueChange?.(option)
+    onValueChange?.(option.value)
   }
 
   function handleListKeyDown(event: KeyboardEvent<HTMLUListElement>) {
-    const index = activeIndex ?? selectedIndex
+    const index = activeIndex ?? fallbackIndex
 
     switch (event.key) {
       case 'ArrowDown':
@@ -116,7 +123,7 @@ export default function SelectMenu({
           }
         }}
       >
-        {selectedValue ?? 'Select an option'}
+        {selectedOption?.label ?? placeholder}
       </button>
 
       {expanded && (
@@ -132,17 +139,16 @@ export default function SelectMenu({
         >
           {options.map((option, index) => (
             <li
-              key={option}
+              key={option.value}
               id={`${id}-option-${index}`}
               className={styles.option}
               role="option"
               aria-selected={index === selectedIndex}
               data-active={index === activeIndex || undefined}
-              data-preview-state={option === previewHoveredValue ? 'hover' : undefined}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => select(option)}
             >
-              {option}
+              {option.label}
             </li>
           ))}
         </ul>

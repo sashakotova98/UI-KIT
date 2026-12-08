@@ -1,7 +1,13 @@
 import SelectMenu from './SelectMenu'
-import styles from './SelectMenu.module.css'
+import styles from './SelectMenuPreview.module.css'
 
-const TIME_OPTIONS = ['12:00 pm', '12:15 pm', '12:30 pm', '12:45 pm', '1:00 pm']
+const TIME_OPTIONS = [
+  { value: '12:00', label: '12:00 pm' },
+  { value: '12:15', label: '12:15 pm' },
+  { value: '12:30', label: '12:30 pm' },
+  { value: '12:45', label: '12:45 pm' },
+  { value: '13:00', label: '1:00 pm' },
+] as const
 
 export default function SelectMenuPreview() {
   return (
@@ -11,25 +17,19 @@ export default function SelectMenuPreview() {
       <div className={styles.previewGrid}>
         <div>
           <h3 className={styles.previewLabel}>Default</h3>
-          <SelectMenu label="Time" options={TIME_OPTIONS} defaultValue="12:30 pm" />
+          <SelectMenu label="Time" options={TIME_OPTIONS} defaultValue="12:30" />
         </div>
 
         <div>
           <h3 className={styles.previewLabel}>Selected item</h3>
-          <SelectMenu label="Time" options={TIME_OPTIONS} defaultValue="12:30 pm" defaultOpen />
+          <SelectMenu label="Time" options={TIME_OPTIONS} defaultValue="12:30" defaultOpen />
         </div>
 
-        <div>
+        <div data-preview-state="hovered-item">
           <h3 className={styles.previewLabel}>Hovered item</h3>
-          <SelectMenu
-            label="Time"
-            options={TIME_OPTIONS}
-            defaultValue="12:30 pm"
-            defaultOpen
-          />
-
+          <SelectMenu label="Time" options={TIME_OPTIONS} defaultValue="12:30" defaultOpen />
         </div>
       </div>
-    </section >
+    </section>
   )
 }

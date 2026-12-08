@@ -37,12 +37,3 @@
 .close:hover {
   background: var(--secondary-hover-background, #eee);
 }
-
-.preview {
-  width: min(100%, 250px);
-}
-
-.previewTitle {
-  margin: 0 0 12px;
-  font-size: 18px;
-}

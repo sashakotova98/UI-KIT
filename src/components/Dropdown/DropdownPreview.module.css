@@ -25,10 +25,14 @@
   font-weight: 400;
 }
 
-.grid [data-hovered-trigger="true"] {
-  --dropdown-button-background: var(--secondary-hover-background, #eee);
+.grid [data-preview-state="hovered"] button[aria-haspopup="listbox"][aria-expanded="false"] {
+  background: var(--secondary-hover-background, #eee);
 }
 
-.grid [data-show-selection="false"] {
-  --dropdown-selected-background: transparent;
+.grid [data-preview-state="pressed"] [role="option"][aria-selected="true"]:not(:hover) {
+  background-color: transparent;
+}
+
+.grid [data-preview-state="hovered-item"] [role="option"][aria-selected="true"] {
+  background-color: var(--secondary-hover-background, #f0f0f0);
 }

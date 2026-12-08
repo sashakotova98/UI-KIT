@@ -1,8 +1,9 @@
 .link {
   color: #00ae1c;
-  font:
-    700 15px / 20px Roboto,
-    sans-serif;
+  font-family: var(--font-family, 'Inter', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
   text-decoration: none;
 }
 
@@ -12,13 +13,11 @@
   cursor: default;
 }
 
-.link:where(:any-link):hover,
-.link:where(:any-link)[data-preview-state="hover"] {
+.link:where(:any-link):hover {
   text-decoration: underline;
 }
 
-.link:where(:any-link):active,
-.link:where(:any-link)[data-preview-state="pressed"] {
+.link:where(:any-link):active {
   color: #0cd52b;
   text-decoration: underline;
 }

@@ -1,5 +1,5 @@
 import ColourPicker from './ColourPicker'
-import styles from './ColourPicker.module.css'
+import styles from './ColourPickerPreview.module.css'
 
 const COLOURS = [
   { label: 'Berry', value: '#9e254d' },

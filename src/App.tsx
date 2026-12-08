@@ -6,12 +6,11 @@ import DropdownPreview from './components/Dropdown/DropdownPreview'
 import IconPreview from './components/Icon/IconPreview'
 import InputPreview from './components/Input/InputPreview'
 import LinkPreview from './components/Link/LinkPreview'
-import Navbar from './components/Navbar/Navbar'
 import SelectMenuPreview from './components/SelectMenu/SelectMenuPreview'
 import TextareaPreview from './components/Textarea/TextareaPreview'
 import ToastPreview from './components/Toast/ToastPreview'
-import ThemeProvider from './theme/ThemeProvider'
 import ModalPreview from './components/Modal/ModalPreview'
+import { Navbar, ThemeProvider } from './index'
 
 export default function App() {
   return (

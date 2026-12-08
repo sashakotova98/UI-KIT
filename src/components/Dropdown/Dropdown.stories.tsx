@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import Dropdown from './Dropdown'
 
+const periods = [
+  { value: 'day', label: 'День' },
+  { value: 'week', label: 'Тиждень' },
+]
+
 const meta = {
   title: 'UI Kit/Dropdown',
   component: Dropdown,
@@ -8,14 +13,14 @@ const meta = {
   parameters: {
     docs: { description: { component: 'Кнопка зі стрілкою, що відкриває список варіантів і показує поточний вибір.' } },
   },
-  args: { label: 'Період', options: ['День', 'Тиждень'], defaultValue: 'Тиждень' },
+  args: { label: 'Період', options: periods, defaultValue: 'week' },
   argTypes: {
     label: { description: 'Доступна назва списку.' },
-    options: { description: 'Варіанти вибору.' },
+    options: { description: 'Варіанти вибору у форматі { value, label }.' },
     defaultValue: { description: 'Початкове вибране значення.' },
     defaultOpen: { description: 'Відкриває список під час першого показу.' },
+    placeholder: { description: 'Текст кнопки, коли нічого не вибрано.' },
     onValueChange: { description: 'Викликається після вибору значення.' },
-    previewHoveredValue: { description: 'Імітує наведення на рядок у прикладі.' },
   },
 } satisfies Meta<typeof Dropdown>
 
@@ -24,4 +29,3 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const Expanded: Story = { args: { defaultOpen: true } }
-export const HoveredItem: Story = { args: { defaultOpen: true, previewHoveredValue: 'День' } }

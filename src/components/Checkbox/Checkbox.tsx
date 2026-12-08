@@ -17,7 +17,7 @@ export default function Checkbox({
         type="checkbox"
         className={styles.checkbox}
       />
-      {label && <span>{label}</span>}
+      {label ? <span>{label}</span> : null}
     </label>
   )
 }

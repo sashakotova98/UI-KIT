@@ -1,5 +1,5 @@
 import DatePicker from './DatePicker'
-import styles from './DatePicker.module.css'
+import styles from './DatePickerPreview.module.css'
 
 export default function DatePickerPreview() {
   return (

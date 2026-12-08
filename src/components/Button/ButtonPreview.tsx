@@ -1,8 +1,15 @@
-import Button from './Button'
-import { BUTTON_VARIANTS } from './buttonVariants'
+import { Button, BUTTON_VARIANTS } from '../../index'
 import styles from '../StatePreview.module.css'
 
 const BUTTON_STATES = ['default', 'disabled', 'hover', 'pressed'] as const
+
+function getPreviewClass(variant: (typeof BUTTON_VARIANTS)[number], state: (typeof BUTTON_STATES)[number]) {
+  const isPrimary = variant.startsWith('primary')
+
+  if (state === 'hover') return isPrimary ? styles.primaryHover : styles.secondaryHover
+  if (state === 'pressed') return isPrimary ? styles.primaryPressed : styles.secondaryPressed
+  return undefined
+}
 
 export default function ButtonPreview() {
   return (
@@ -17,7 +24,7 @@ export default function ButtonPreview() {
                 key={`${state}-${variant}`}
                 variant={variant}
                 disabled={state === 'disabled'}
-                data-preview-state={state}
+                className={getPreviewClass(variant, state)}
               >
                 Button
               </Button>
