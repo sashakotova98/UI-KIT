@@ -23,9 +23,10 @@ export default function Button({
     <button
       {...props}
       type={type}
+      data-variant={appearance}
       className={[styles.button, styles[appearance], className].filter(Boolean).join(' ')}
     >
-      {showCaret && <span className={styles.playIcon} aria-hidden="true" />}
+      {showCaret && <span className={styles.playIcon} aria-hidden="true" data-testid="button-caret" />}
       {children}
     </button>
   )

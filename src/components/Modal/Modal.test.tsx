@@ -1,21 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import Modal from './Modal'
-import { ModalContent } from '../..'
-
-beforeAll(() => {
-  HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
-    this.open = true
-  })
-  HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
-    this.open = false
-  })
-})
-
-beforeEach(() => {
-  vi.clearAllMocks()
-})
+import ModalContent from './ModalContent'
 
 describe('Modal', () => {
 

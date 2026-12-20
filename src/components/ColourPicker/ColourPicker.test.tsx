@@ -2,7 +2,6 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import ColourPicker from './ColourPicker'
-import styles from './ColourPicker.module.css'
 
 
 const COLOURS = [
@@ -16,10 +15,10 @@ describe('ColourPicker', () => {
   it('renders default label and all colour options unchecked', () => {
     render(<ColourPicker colours={COLOURS} />)
     expect(screen.getByRole('group', { name: 'Colour' })).toBeInTheDocument()
-    for (const { label } of COLOURS) {
+    for (const { label, value } of COLOURS) {
       const radio = screen.getByRole('radio', { name: label })
       expect(radio).not.toBeChecked()
-      expect(radio).toHaveClass(styles.swatch)
+      expect(radio).toHaveAttribute('value', value)
     }
   })
 
@@ -35,18 +34,33 @@ describe('ColourPicker', () => {
     expect(screen.getByRole('radio', { name: 'Blue' })).not.toBeChecked()
   })
 
-  it('calls onColourChange when a colour is selected', async () => {
+  it('selects a colour and calls onColourChange when clicked', async () => {
     const user = userEvent.setup()
     const handleColourChange = vi.fn()
     render(<ColourPicker colours={COLOURS} onColourChange={handleColourChange} />)
     const redRadio = screen.getByRole('radio', { name: 'Red' })
-    const blueRadio = screen.getByRole('radio', { name: 'Blue' })
+
     await user.click(redRadio)
+
     expect(redRadio).toBeChecked()
+    expect(handleColourChange).toHaveBeenCalledOnce()
     expect(handleColourChange).toHaveBeenCalledWith('#ff0000')
+  })
+
+  it('switches the selected colour and calls onColourChange when another option is clicked', async () => {
+    const user = userEvent.setup()
+    const handleColourChange = vi.fn()
+    render(
+      <ColourPicker colours={COLOURS} defaultValue="#ff0000" onColourChange={handleColourChange} />,
+    )
+    const redRadio = screen.getByRole('radio', { name: 'Red' })
+    const blueRadio = screen.getByRole('radio', { name: 'Blue' })
+
     await user.click(blueRadio)
+
     expect(blueRadio).toBeChecked()
     expect(redRadio).not.toBeChecked()
+    expect(handleColourChange).toHaveBeenCalledOnce()
     expect(handleColourChange).toHaveBeenCalledWith('#0000ff')
   })
 

@@ -1,16 +1,12 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, it, expect, vi, beforeAll } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import Dropdown from './Dropdown'
 
 const OPTIONS = [
   { value: 'day', label: 'Day' },
   { value: 'week', label: 'Week' },
 ]
-
-beforeAll(() => {
-  Element.prototype.scrollIntoView = vi.fn()
-})
 
 describe('Dropdown', () => {
   it('renders closed with dropdown appearance and defaultValue', () => {
@@ -21,7 +17,18 @@ describe('Dropdown', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
-  it('opens the list, selects an option, and calls onValueChange', async () => {
+  it('opens the list when the trigger is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Dropdown label="Period" options={OPTIONS} defaultValue="week" />)
+    const trigger = screen.getByRole('button', { name: 'Period Week' })
+
+    await user.click(trigger)
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('listbox', { name: 'Period' })).toBeInTheDocument()
+  })
+
+  it('selects an option, closes the list, and calls onValueChange', async () => {
     const user = userEvent.setup()
     const handleValueChange = vi.fn()
     render(
@@ -29,14 +36,15 @@ describe('Dropdown', () => {
         label="Period"
         options={OPTIONS}
         defaultValue="week"
+        defaultOpen
         onValueChange={handleValueChange}
       />,
     )
-    const trigger = screen.getByRole('button', { name: 'Period Week' })
-    await user.click(trigger)
-    expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('listbox', { name: 'Period' })).toBeInTheDocument()
-    await user.click(screen.getByRole('option', { name: 'Day' }))
+    const dayOption = screen.getByRole('option', { name: 'Day' })
+
+    await user.click(dayOption)
+
+    expect(handleValueChange).toHaveBeenCalledOnce()
     expect(handleValueChange).toHaveBeenCalledWith('day')
     expect(screen.getByRole('button', { name: 'Period Day' })).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()

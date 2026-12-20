@@ -26,7 +26,18 @@ describe('SelectMenu', () => {
     expect(screen.getByRole('option', { name: '12:30 pm' })).toHaveAttribute('aria-selected', 'true')
   })
 
-  it('opens listbox, selects an option, and calls onValueChange with option value', async () => {
+  it('opens the listbox when the trigger is clicked', async () => {
+    const user = userEvent.setup()
+    render(<SelectMenu label="Time" options={OPTIONS} defaultValue="12:15" />)
+    const trigger = screen.getByRole('button', { name: 'Time 12:15 pm' })
+
+    await user.click(trigger)
+
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('listbox', { name: 'Time' })).toBeInTheDocument()
+  })
+
+  it('selects an option, closes the menu, restores focus, and calls onValueChange', async () => {
     const user = userEvent.setup()
     const handleValueChange = vi.fn()
     render(
@@ -34,18 +45,20 @@ describe('SelectMenu', () => {
         label="Time"
         options={OPTIONS}
         defaultValue="12:15"
+        defaultOpen
         onValueChange={handleValueChange}
       />,
     )
-    const trigger = screen.getByRole('button', { name: 'Time 12:15 pm' })
-    await user.click(trigger)
-    expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('listbox', { name: 'Time' })).toBeInTheDocument()
-    await user.click(screen.getByRole('option', { name: '12:00 pm' }))
+    const option = screen.getByRole('option', { name: '12:00 pm' })
+
+    await user.click(option)
+
+    const updatedTrigger = screen.getByRole('button', { name: 'Time 12:00 pm' })
+    expect(handleValueChange).toHaveBeenCalledOnce()
     expect(handleValueChange).toHaveBeenCalledWith('12:00')
-    expect(screen.getByRole('button', { name: 'Time 12:00 pm' })).toHaveAttribute('aria-expanded', 'false')
+    expect(updatedTrigger).toHaveAttribute('aria-expanded', 'false')
+    expect(updatedTrigger).toHaveFocus()
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
-    expect(trigger).toHaveFocus()
   })
 
   it('closes the menu and restores focus on Escape key press', async () => {
@@ -53,10 +66,22 @@ describe('SelectMenu', () => {
     render(<SelectMenu label="Time" options={OPTIONS} />)
     const trigger = screen.getByRole('button', { name: 'Time Select an option' })
     await user.click(trigger)
+
     await user.keyboard('{Escape}')
+
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
     expect(trigger).toHaveFocus()
+  })
+
+  it('opens the listbox when ArrowDown is pressed on the focused trigger', async () => {
+    const user = userEvent.setup()
+    render(<SelectMenu label="Time" options={OPTIONS} />)
+    await user.tab()
+
+    await user.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('listbox', { name: 'Time' })).toBeInTheDocument()
   })
 
   it('navigates options and selects with keyboard', async () => {
@@ -65,8 +90,10 @@ describe('SelectMenu', () => {
     render(<SelectMenu label="Time" options={OPTIONS} onValueChange={handleValueChange} />)
     await user.tab()
     await user.keyboard('{ArrowDown}')
-    expect(screen.getByRole('listbox', { name: 'Time' })).toBeInTheDocument()
+
     await user.keyboard('{ArrowDown}{Enter}')
+
+    expect(handleValueChange).toHaveBeenCalledOnce()
     expect(handleValueChange).toHaveBeenCalledWith('12:15')
     expect(screen.getByRole('button', { name: 'Time 12:15 pm' })).toHaveFocus()
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
@@ -81,8 +108,10 @@ describe('SelectMenu', () => {
       </>,
     )
     await user.click(screen.getByRole('button', { name: 'Time Select an option' }))
-    expect(screen.getByRole('listbox', { name: 'Time' })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Outside' }))
+    const outsideButton = screen.getByRole('button', { name: 'Outside' })
+
+    await user.click(outsideButton)
+
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 

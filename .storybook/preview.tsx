@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import '../src/index.css'
 import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
