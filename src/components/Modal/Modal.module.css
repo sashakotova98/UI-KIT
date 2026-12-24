@@ -1,6 +1,8 @@
 .modal {
-  width: min(502px, calc(100% - 32px));
+  margin: auto;
+  width: min(520px, calc(100% - 32px));
   max-height: calc(100% - 32px);
+  overflow: visible;
   padding: 0;
   border: 0;
   border-radius: 10px;
@@ -15,7 +17,6 @@
 
 .panel {
   box-sizing: border-box;
-  min-height: 240px;
   padding: 16px;
   border-radius: 10px;
   background: var(--modal-background, #fff);

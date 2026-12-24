@@ -42,8 +42,8 @@
   }
 
   .checkbox:checked {
-    border-color: #00ae1c;
-    background: #00ae1c;
+    border-color: var(--checkbox-color, #00ae1c);
+    background: var(--checkbox-color, #00ae1c);
   }
 
   .checkbox:checked::after {
